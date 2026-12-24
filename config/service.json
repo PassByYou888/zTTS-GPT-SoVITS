@@ -1,0 +1,64 @@
+{
+  "app": "TTS",
+  "endpoint": "ipc:tts",
+  "data_root": "",
+  "out_dir": "${TTS_LAB_ROOT}/out",
+  "log_dir": "${TTS_LAB_ROOT}/logs",
+  "default_engine": "gpt-sovits",
+  "max_text_chars": 2000,
+  "worker_start_timeout_s": 240,
+  "worker_call_timeout_s": 300,
+  "engines": {
+    "gpt-sovits": {
+      "title": "GPT-SoVITS v2 (RVC-Boss / bilibili, few-shot cloning)",
+      "upstream": "https://github.com/bilibili/GPT-SoVITS",
+      "license": "MIT",
+      "adapter": "gptsovits",
+      "enabled": true,
+      "python": "${TTS_LAB_ROOT}/envs/gptsovits/Scripts/python.exe",
+      "repo_dir": "${TTS_LAB_ROOT}/repos/GPT-SoVITS",
+      "model_dir": "${TTS_LAB_ROOT}/models/gpt-sovits",
+      "required_files": [
+        "gsv-v2final-pretrained/s1bert25hz-5kh-longer-epoch=12-step=369668.ckpt",
+        "gsv-v2final-pretrained/s2G2333k.pth",
+        "gsv-v2final-pretrained/s2D2333k.pth"
+      ],
+      "languages": [
+        "zh",
+        "en",
+        "ja",
+        "ko",
+        "yue"
+      ],
+      "notes": "Standalone deployment passed service selftest and LingoFuse integration test (2026-12-22)",
+      "device": "cuda",
+      "is_half": true,
+      "default_voice": "en",
+      "voices": [
+        {
+          "id": "en",
+          "name": "English"
+        },
+        {
+          "id": "zh",
+          "name": "Chinese"
+        },
+        {
+          "id": "ja",
+          "name": "Japanese"
+        },
+        {
+          "id": "yue",
+          "name": "Cantonese"
+        },
+        {
+          "id": "ko",
+          "name": "Korean"
+        }
+      ],
+      "call_timeout_s": 600,
+      "prompt_wav_path": "${REPO_ROOT}/engines/CosyVoice/asset/zero_shot_prompt.wav",
+      "prompt_text": "希望你以后能够做的比我还好呦。"
+    }
+  }
+}
