@@ -1,5 +1,5 @@
 program _1630_ZTTS_GPTSoVITS_Studio;
-{ _1630_ZTTS_GPTSoVITS_Studio - zTTS-GPT-SoVITS Voice Studio (Lazarus + FPC + LCL).
+{ _1630_ZTTS_GPTSoVITS_Studio - zTTS-GPT-SoVITS Studio (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-GPT-SoVITS Voice Studio';
+  Application.Title := 'SoVITS Character Stage - Character Voice Desk';
   Application.CreateForm(TZTTSStudioForm, ZTTSStudioForm);
   Application.Run;
   ExitCode := GDemoExitCode;

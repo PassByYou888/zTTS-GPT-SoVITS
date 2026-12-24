@@ -95,15 +95,18 @@ $env:TTS_LF_PYTHON = '<Python310+>\python.exe'
 - Model weights, virtual environments and the LingoFuse native DLLs are not stored in Git.
 
 
-## Lazarus GUI demos (5)
+## Lazarus GUI demos (8, distinct showcase themes)
 
-Besides the CLI self-test, this repository ships five Lazarus + FPC (LCL) native Windows GUI demos, all using the same LingoFuse `ipc:tts` protocol:
+Besides the CLI self-test, this repository ships eight Lazarus + FPC (LCL) native Windows GUI demos under the **SoVITS Character Stage** theme, all using the same LingoFuse `TTS` / `ipc:tts` endpoint:
 
-- `_1630_ZTTS_GPT-SoVITS_Studio` (Speaker Studio): Single-sentence voice workbench: type text, choose a voice, drag the speed slider, then synthesize, play the WAV, or open the output folder.
-- `_1631_ZTTS_GPT-SoVITS_Presets` (Preset Generator): Six built-in dubbing scenes (Product Launch, Tech News, Bedtime Story, Short Video Hook, Customer Greeting, Teaching Snippet); switching a scene fills editable copy and generates in one click.
-- `_1632_ZTTS_GPT-SoVITS_Batch` (Batch Reader): Multi-line batch synthesis: each line becomes its own WAV; queue and log update live on the right.
-- `_1633_ZTTS_GPT-SoVITS_Voices` (Voice Preview Room): Lists all voices exposed by the engine (default marked) and previews each voice with details.
-- `_1634_ZTTS_GPT-SoVITS_Diag` (Service Diagnostics): Eight end-to-end checks against the repository LingoFuse service (service_ready, client_connect, ping, tts_info, engine_present, list_voices, synth_roundtrip, engine_ready).
+- `_1630_ZTTS_GPT-SoVITS_Studio` (Character Voice Desk / 角色语音工坊): Single-sentence voice workbench
+- `_1631_ZTTS_GPT-SoVITS_Presets` (Persona Cards / 人设场景卡): Scene preset deck
+- `_1632_ZTTS_GPT-SoVITS_Batch` (Roleplay Queue / 多角色对白队列): Batch reading queue
+- `_1633_ZTTS_GPT-SoVITS_Voices` (Character Audition / 角色试音间): Voice audition room
+- `_1634_ZTTS_GPT-SoVITS_Diag` (Character Health / 角色引擎体检): Engine health station
+- `_1658_ZTTS_GPT-SoVITS_Duel` (Persona Duel / 角色声线对决): A/B voice duel
+- `_1659_ZTTS_GPT-SoVITS_PhrasePad` (Line Palette / 角色台词板): Phrase palette
+- `_1660_ZTTS_GPT-SoVITS_Teleprompter` (Character Prompter / 角色提词器): Cue prompter
 
 Every form is a real `.lfm` design file paired with `.pas` event/business code (no batch creation of standard controls in code), body text >= 12pt, and purpose plus click path are printed at the top of each window. Each program supports `--auto` and `--shot`. See `demos/pascal/README.md` for click paths, run/build commands and `demos/pascal/LEDGER.md` for the id ledger.
 

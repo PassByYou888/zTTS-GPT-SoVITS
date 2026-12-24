@@ -12,7 +12,7 @@ interface
 uses
   SysUtils, Classes, Controls, Forms, StdCtrls, ExtCtrls, ComCtrls, Graphics, Dialogs,
   Z.Core, Z.PascalStrings, Z.UPascalStrings,
-  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core;
+  TTS.Types, TTS.Client, TTS.Service.Manager, TTSDemo.Kit, TTSGui.Core, TTSGui.Theme;
 
 var
   GDemoExitCode: Integer = 1;
@@ -20,6 +20,7 @@ var
 type
   TZTTSPresetsForm = class(TForm)
     PnlHeader: TPanel;
+    PaintBoxHeader: TPaintBox;
     LblTitle: TLabel;
     LblBadge: TLabel;
     LblPurpose: TLabel;
@@ -80,6 +81,7 @@ type
     procedure BtnPlayLastClick(Sender: TObject);
     procedure BtnFolderClick(Sender: TObject);
     procedure TrkSpeedChange(Sender: TObject);
+    procedure PaintBoxHeaderPaint(Sender: TObject);
     private
     procedure LoadPreset(Idx: Integer);
     procedure InitService;
@@ -100,23 +102,21 @@ implementation
 
 const
   CEngineId = 'gpt-sovits';
-  CEngineTitle = 'GPT-SoVITS v2 (RVC-Boss / bilibili, few-shot cloning)';
+  CEngineTitle = 'GPT-SoVITS';
   CRepoName = 'zTTS-GPT-SoVITS';
   CEngineShort = 'GPT-SoVITS';
-  CPresetNames: array[0..5] of string = (
-    '产品发布 / Product Launch',
-    '科技快讯 / Tech News',
-    '睡前故事 / Bedtime Story',
-    '短视频开场 / Short Video Hook',
-    '客服问候 / Customer Greeting',
-    '教学片段 / Teaching Snippet');
-  CPresetTexts: array[0..5] of string = (
-    'Introducing our next-generation voice assistant, where every idea speaks up.',
-    'Today in tech: our standalone speech service is live over LingoFuse.',
-    'Moonlight rested on the sill as the story began with goodnight.',
-    'Turn ideas into voice, and give every word a little warmth.',
-    'Welcome to our voice service. How may I help you today?',
-    'Let us learn one new sentence today, and say it out loud.');
+  CPresetNames: array[0..4] of string = (
+      '元气角色 / Energetic',
+      '冷面角色 / Cool Aloof',
+      '温柔角色 / Gentle',
+      '中文角色 / Chinese Persona',
+      '反派独白 / Villain Monologue');
+  CPresetTexts: array[0..4] of string = (
+      'All right, team. Let us make today the best one yet.',
+      'I suppose I can help. Do not make me repeat myself.',
+      'Take your time. I will stay right here until you are ready.',
+      '放轻松，有我在，一切都会好起来的。',
+      'You thought the game was over? My dear, it has only just begun.');
 
 procedure TZTTSPresetsForm.FormCreate(Sender: TObject);
 var
@@ -165,7 +165,7 @@ procedure TZTTSPresetsForm.FormDestroy(Sender: TObject);
 begin
   if FWorker <> nil then FreeAndNil(FWorker);
   if FVoiceIds <> nil then FreeAndNil(FVoiceIds);
-  if FManager <> nil then
+  if (FManager <> nil) and (GetEnvironmentVariable('TTSGUI_KEEP_SERVICE') <> '1') then
     begin
       DisposeObject(FManager);
       FManager := nil;
@@ -184,7 +184,7 @@ end;
 procedure TZTTSPresetsForm.SetStatus(const S: string; AOk: Boolean);
 begin
   LblStatus.Caption := S;
-  if AOk then LblStatus.Font.Color := clGreen else LblStatus.Font.Color := clRed;
+  if AOk then LblStatus.Font.Color := 4891414 else LblStatus.Font.Color := 2500316;
   AddLog(S);
 end;
 
@@ -239,7 +239,7 @@ var
   C: TTTSClient;
 begin
   LblStatus.Caption := '正在查找或启动 ' + CRepoName + ' 服务...';
-  LblStatus.Font.Color := clNavy;
+  LblStatus.Font.Color := 6555451;
   if not TTSEnsureService(GuiExeDir, FEndpoint, FManager, FServiceMsg) then
     begin
       FServiceReady := False;
@@ -462,9 +462,9 @@ begin
   if FLastPath = '' then
     SetStatus('还没有可播放的 WAV。', False)
   else if PlayWav(FLastPath) then
-    AddLog('playing ' + FLastPath)
+    AddLog('playing ' + ExtractFileName(FLastPath))
   else
-    SetStatus('播放失败：' + FLastPath, False);
+    SetStatus('播放失败：' + ExtractFileName(FLastPath), False);
 end;
 
 procedure TZTTSPresetsForm.BtnFolderClick(Sender: TObject);
@@ -480,6 +480,12 @@ end;
 procedure TZTTSPresetsForm.TrkSpeedChange(Sender: TObject);
 begin
   LblSpeedVal.Caption := FormatFloat('0.00', TrkSpeed.Position / 100.0) + 'x';
+end;
+
+
+procedure TZTTSPresetsForm.PaintBoxHeaderPaint(Sender: TObject);
+begin
+  PaintTSHeader(PaintBoxHeader, C32(88, 28, 135), C32(109, 40, 217), C32(236, 72, 153), 2);
 end;
 
 end.

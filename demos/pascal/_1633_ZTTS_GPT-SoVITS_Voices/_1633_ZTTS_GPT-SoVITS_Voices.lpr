@@ -1,5 +1,5 @@
 program _1633_ZTTS_GPTSoVITS_Voices;
-{ _1633_ZTTS_GPTSoVITS_Voices - zTTS-GPT-SoVITS Voice Preview (Lazarus + FPC + LCL).
+{ _1633_ZTTS_GPTSoVITS_Voices - zTTS-GPT-SoVITS Voices (Lazarus + FPC + LCL).
   UI is defined in the paired .lfm design file; this program only boots it.
   Command line: --auto  --endpoint=ipc:tts  --shot=<png path> }
 {$mode objfpc}{$H+}
@@ -17,7 +17,7 @@ begin
   RequireDerivedFormResource := True;
   Application.Scaled := True;
   Application.Initialize;
-  Application.Title := 'zTTS-GPT-SoVITS Voice Preview';
+  Application.Title := 'SoVITS Character Stage - Character Audition';
   Application.CreateForm(TZTTSVoicesForm, ZTTSVoicesForm);
   Application.Run;
   ExitCode := GDemoExitCode;
