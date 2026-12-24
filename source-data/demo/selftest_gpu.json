@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "data": {
+    "sample_rate": 32000,
+    "duration_s": 8.28,
+    "channels": 1,
+    "synth_s": 23.341,
+    "rtf": 2.819,
+    "text_lang": "en",
+    "audio_path": "out\\tts_gpt-sovits_20261225_000611_001.wav",
+    "file_bytes": 529964,
+    "engine": "gpt-sovits",
+    "voice": "en",
+    "speed": 1.0,
+    "text_chars": 63,
+    "wall_ms": 101932.1
+  }
+}
