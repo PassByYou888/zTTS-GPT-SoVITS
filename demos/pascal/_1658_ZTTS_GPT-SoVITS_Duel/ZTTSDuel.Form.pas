@@ -121,7 +121,7 @@ const
   CEngineTitle = 'GPT-SoVITS';
   CRepoName = 'zTTS-GPT-SoVITS';
   CEngineShort = 'GPT-SoVITS';
-  CDuelText = 'Same line, two personas. Listen closely and pick the voice that belongs to your story.';
+  CDuelText = '同一句话，两种人设。仔细听，选出最贴合你故事的那一个声音。';
 
 procedure TZTTSDuelForm.FormCreate(Sender: TObject);
 begin
@@ -272,6 +272,8 @@ begin
         secondIdx := (defaultIdx + 1) mod FVoices.Count;
       CmbVoiceA.ItemIndex := defaultIdx;
       CmbVoiceB.ItemIndex := secondIdx;
+      if FVoiceIds.IndexOf('zh') >= 0 then CmbVoiceA.ItemIndex := FVoiceIds.IndexOf('zh');
+      if FVoiceIds.IndexOf('yue') >= 0 then CmbVoiceB.ItemIndex := FVoiceIds.IndexOf('yue');
     end
   else
     begin
@@ -513,6 +515,8 @@ begin
           if CmbVoiceA.Items.Count > 0 then CmbVoiceA.ItemIndex := 0;
           if CmbVoiceB.Items.Count > 1 then CmbVoiceB.ItemIndex := 1
           else if CmbVoiceB.Items.Count > 0 then CmbVoiceB.ItemIndex := 0;
+          if FVoiceIds.IndexOf('zh') >= 0 then CmbVoiceA.ItemIndex := FVoiceIds.IndexOf('zh');
+          if FVoiceIds.IndexOf('yue') >= 0 then CmbVoiceB.ItemIndex := FVoiceIds.IndexOf('yue');
           if FServiceReady then
             StartDuel
           else
